@@ -1,42 +1,12 @@
-name: QingLu Desktop Release
-
+name: QingLu Apple Silicon Backup
 on:
   workflow_dispatch:
-    inputs:
-      version:
-        description: Desktop version tag (such as qinglu-v1.0.0)
-        required: true
-        type: string
-      publish:
-        description: Publish the release after successful builds
-        type: boolean
-        default: false
-      macos_version:
-        description: macOS runner image
-        type: choice
-        default: '15'
-        options:
-          - '15'
-          - '26'
-
 permissions:
   contents: read
-
 jobs:
-  package:
-    name: Package (${{ matrix.runner }})
-    runs-on: ${{ matrix.runner }}
+  apple-silicon:
+    runs-on: xcode-27
     timeout-minutes: 35
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: windows-2025
-            archive: QingLu-Windows-x64.zip
-          - runner: ${{ format('macos-{0}', inputs.macos_version) }}
-            archive: QingLu-macOS-arm64.zip
-          - runner: ${{ format('macos-{0}-intel', inputs.macos_version) }}
-            archive: QingLu-macOS-x86_64.zip
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -52,37 +22,6 @@ jobs:
         run: python desktop/build.py
       - uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.archive }}
-          path: dist/desktop/${{ matrix.archive }}
+          name: QingLu-macOS-arm64.zip
+          path: dist/desktop/QingLu-macOS-arm64.zip
           if-no-files-found: error
-
-  publish:
-    if: inputs.publish
-    needs: package
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v8
-        with:
-          path: release-assets
-          pattern: QingLu-*
-          merge-multiple: true
-      - name: Upload and publish release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.version }}
-        run: |
-          set -euo pipefail
-          [[ "$TAG" =~ ^qinglu-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          cd release-assets
-          files=(QingLu-Windows-x64.zip QingLu-macOS-arm64.zip QingLu-macOS-x86_64.zip)
-          for file in "${files[@]}"; do test -s "$file"; done
-          sha256sum "${files[@]}" > SHA256SUMS.txt
-          gh release create "$TAG" \
-            "${files[@]}" SHA256SUMS.txt \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft \
-            --title "轻录直播助手 ${TAG#qinglu-}" --notes-file ../desktop/release-notes.md
-          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
