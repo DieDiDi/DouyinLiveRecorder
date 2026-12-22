@@ -11,6 +11,13 @@ on:
         description: Publish the release after successful builds
         type: boolean
         default: false
+      macos_version:
+        description: macOS runner image
+        type: choice
+        default: '15'
+        options:
+          - '15'
+          - '26'
 
 permissions:
   contents: read
@@ -26,9 +33,9 @@ jobs:
         include:
           - runner: windows-2025
             archive: QingLu-Windows-x64.zip
-          - runner: macos-15
+          - runner: ${{ format('macos-{0}', inputs.macos_version) }}
             archive: QingLu-macOS-arm64.zip
-          - runner: macos-15-intel
+          - runner: ${{ format('macos-{0}-intel', inputs.macos_version) }}
             archive: QingLu-macOS-x86_64.zip
     steps:
       - uses: actions/checkout@v6
