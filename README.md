@@ -1,3 +1,7 @@
+## 轻录直播助手 · Windows 和 macOS 桌面版
+
+[下载桌面版](https://github.com/DieDiDi/DouyinLiveRecorder/releases) · [桌面端构建和使用说明](desktop/README.md)
+
 ![video_spider](https://socialify.git.ci/ihmily/DouyinLiveRecorder/image?font=Inter&forks=1&language=1&owner=1&pattern=Circuit%20Board&stargazers=1&theme=Light)
 
 ## 💡简介

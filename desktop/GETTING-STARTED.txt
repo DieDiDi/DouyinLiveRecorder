@@ -1,0 +1,15 @@
+轻录直播助手 / QingLu Desktop 1.0.0
+
+Windows 10 / 11 x64
+解压 ZIP，安装 FFmpeg 和 Node.js LTS，再双击「轻录直播助手.exe」。
+用 WinGet 可执行 winget install --id Gyan.FFmpeg -e 和 winget install --id OpenJS.NodeJS.LTS -e。
+请保留同目录的 DouyinLiveRecorder.exe、_internal 和 config。
+
+macOS
+Apple Silicon 下载 arm64，Intel 下载 x86_64。
+如已安装 Homebrew，可执行 brew install ffmpeg node。解压后打开 QingLu.app。
+配置和录像默认在 ~/Library/Application Support/QingLu。
+本次 .app 未使用 Apple Developer ID 公证。源码启动方式见仓库 desktop/README.md。
+
+在「直播监控」添加并启用直播间，然后点「开始监控」。
+需登录的平台请在本机设置 Cookie。请只录制有权保存的内容。
