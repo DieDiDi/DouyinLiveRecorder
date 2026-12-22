@@ -50,7 +50,9 @@ def package(build):
         app = folder / "QingLu.app"
         shutil.move(str(build / "binaries/QingLu.app"), app)
         executable = app / "Contents/MacOS/QingLu"
-        run("lipo", "-verify_arch", arch, str(executable))
+        architectures = subprocess.check_output(["lipo", "-archs", str(executable)], text=True).split()
+        if architectures != [arch]:
+            raise RuntimeError(f"Expected macOS architecture {arch}, got {architectures}")
         run("codesign", "--verify", "--deep", "--strict", str(app))
         run(str(executable), "--ui-smoke", str(build / "ui-fixture"))
     else:
